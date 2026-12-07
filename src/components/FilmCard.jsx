@@ -1,3 +1,5 @@
+import './FilmCard.css';
+
 function FilmCard({ film }) {
   return (
     <article className="film-card">
