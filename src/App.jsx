@@ -7,6 +7,7 @@ function App() {
   const [films, setFilms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     async function fetchFilms() {
@@ -26,11 +27,26 @@ function App() {
     fetchFilms();
   }, []);
 
+  const filteredFilms = films.filter((film) =>
+    film.title.toLowerCase().includes(search.trim().toLowerCase())
+  );
+
   return (
     <div className="app">
       <header className="app-header">
         <h1>Filmes do Studio Ghibli</h1>
         <p>Explore o catálogo de animações do Studio Ghibli.</p>
+
+        <div className="search-container">
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Buscar filme pelo título..."
+            aria-label="Buscar filme pelo título"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </div>
       </header>
 
       <main className="app-main">
@@ -40,7 +56,7 @@ function App() {
 
         {!loading && !error && (
           <section className="films-grid">
-            {films.map((film) => (
+            {filteredFilms.map((film) => (
               <FilmCard key={film.id} film={film} />
             ))}
           </section>
