@@ -1,10 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import api from './services/api';
 import './App.css';
 
 function App() {
   const [films, setFilms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchFilms() {
+      try {
+        setLoading(true);
+        setError(null);
+        const response = await api.get('/films');
+        setFilms(response.data);
+      } catch (err) {
+        console.error('Erro ao buscar filmes:', err);
+        setError('Não foi possível carregar os filmes. Tente novamente mais tarde.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchFilms();
+  }, []);
 
   return (
     <div className="app">
