@@ -4,6 +4,52 @@
   padding: 32px 20px 48px;
 }
 
+.app-header {
+  text-align: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #dce2dc;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  color: #1b4332;
+  margin-bottom: 8px;
+}
+
+.app-header p {
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+.search-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #1f2937;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-input:focus {
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
 .app-main {
   margin-top: 32px;
 }
@@ -29,4 +75,18 @@
   max-width: 520px;
   margin: 24px auto;
   padding: 16px 20px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 24px 16px 36px;
+  }
+
+  .app-header h1 {
+    font-size: 1.65rem;
+  }
+
+  .films-grid {
+    gap: 16px;
+  }
 }
