@@ -32,7 +32,11 @@ function App() {
         <p>Explore o catálogo de animações do Studio Ghibli.</p>
       </header>
 
-      <main className="app-main"></main>
+      <main className="app-main">
+        {loading && <p className="status-message">Carregando filmes...</p>}
+
+        {error && <p className="status-message error-message">{error}</p>}
+      </main>
     </div>
   );
 }
