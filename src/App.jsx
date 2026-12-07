@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from './services/api';
+import FilmCard from './components/FilmCard';
 import './App.css';
 
 function App() {
@@ -36,6 +37,14 @@ function App() {
         {loading && <p className="status-message">Carregando filmes...</p>}
 
         {error && <p className="status-message error-message">{error}</p>}
+
+        {!loading && !error && (
+          <section className="films-grid">
+            {films.map((film) => (
+              <FilmCard key={film.id} film={film} />
+            ))}
+          </section>
+        )}
       </main>
     </div>
   );
