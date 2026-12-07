@@ -54,7 +54,13 @@ function App() {
 
         {error && <p className="status-message error-message">{error}</p>}
 
-        {!loading && !error && (
+        {!loading && !error && filteredFilms.length === 0 && (
+          <p className="status-message">
+            Nenhum filme encontrado para a busca informada.
+          </p>
+        )}
+
+        {!loading && !error && filteredFilms.length > 0 && (
           <section className="films-grid">
             {filteredFilms.map((film) => (
               <FilmCard key={film.id} film={film} />
